@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>In-Store Navigator — Major Project</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="In-Store Navigator — front-end major project with search, routing, voice and admin">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">In-Store Navigator</div>
+    <div class="top-actions">
+      <button id="openAdmin">Admin</button>
+      <a id="siteLink" href="#" target="_blank">Docs</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="left-panel">
+      <div class="search">
+        <input id="search" placeholder="Search item or aisle (e.g., Milk, A1)" />
+        <button id="searchBtn">Search</button>
+      </div>
+      <div id="suggestions" class="suggestions"></div>
+
+      <div class="controls">
+        <button id="voiceBtn">🎤 Voice Input</button>
+        <button id="locBtn">📍 Set Location</button>
+        <button id="multiBtn">📝 Multi-Item</button>
+      </div>
+
+      <div class="items-list card">
+        <h3>Items</h3>
+        <div id="itemsContainer"></div>
+      </div>
+    </section>
+
+    <section class="right-panel">
+      <div class="map-card card">
+        <h3>Store Map</h3>
+        <div id="mapWrapper">
+          <svg id="storeMap" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="480" fill="#f7fbff"/>
+            <!-- Aisles -->
+            <rect id="A1" x="40" y="40" width="240" height="140" rx="8" class="aisle"/>
+            <text x="160" y="110" class="aisle-label">A1</text>
+
+            <rect id="A2" x="40" y="200" width="240" height="140" rx="8" class="aisle"/>
+            <text x="160" y="270" class="aisle-label">A2</text>
+
+            <rect id="B1" x="320" y="40" width="220" height="140" rx="8" class="aisle"/>
+            <text x="430" y="110" class="aisle-label">B1</text>
+
+            <rect id="B2" x="320" y="200" width="220" height="140" rx="8" class="aisle"/>
+            <text x="430" y="270" class="aisle-label">B2</text>
+
+            <rect id="C1" x="560" y="40" width="190" height="140" rx="8" class="aisle"/>
+            <text x="655" y="110" class="aisle-label">C1</text>
+
+            <rect id="C2" x="560" y="200" width="190" height="140" rx="8" class="aisle"/>
+            <text x="655" y="270" class="aisle-label">C2</text>
+
+            <!-- dynamic elements -->
+            <polyline id="routePath" points="" fill="none" stroke="#0369a1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+            <circle id="userDot" cx="120" cy="120" r="8" fill="#0b5cff" opacity="0"/>
+          </svg>
+        </div>
+        <div class="legend">
+          <span class="legend-item">✔ In-stock</span>
+          <span class="legend-item">✖ Out-of-stock</span>
+          <span class="legend-item">🔥 Sale</span>
+        </div>
+      </div>
+
+      <div id="result" class="card result"></div>
+    </section>
+  </main>
+
+  <!-- Multi modal -->
+  <div id="multiModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Multi-item List</h3>
+      <textarea id="multiInput" placeholder="Milk, Shampoo, Chips"></textarea>
+      <div class="modal-actions">
+        <button id="multiAdd">Plan Route</button>
+        <button id="multiClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
